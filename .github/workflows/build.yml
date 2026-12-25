@@ -1,0 +1,13 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: GrainAtlas-Windows
+          path: build/GrainAtlas_artefacts/Release
